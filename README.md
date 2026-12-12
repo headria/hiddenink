@@ -63,12 +63,21 @@ node packages/cli/dist/cli.js <url>
 cd packages/cli && npm publish   # makes `npx hiddenink <url>` work
 ```
 
-## Deploying
+## Deploying (free, on Hugging Face Spaces)
 
-- Needs a long-running Node server with Chromium (a VM, Fly, Railway, Render, a container). Vercel serverless functions can't run full Playwright without extra work.
-- With `NODE_ENV=production`, localhost and private-network targets are refused, including subrequests made by the page. Override with `HIDDENINK_ALLOW_PRIVATE=1` only on a private deployment.
-- `HIDDENINK_MAX_PARALLEL` (default 2) caps concurrent scans. There's no rate limiting yet: add it before going public.
-- `HIDDENINK_DATA` sets where reports are stored. They're local files, so use a persistent volume.
+The app needs a real Chromium on the server, so it ships as a Docker image built on Playwright's base image. Hugging Face Spaces runs it for free (16 GB RAM) at `https://<user>-hiddenink.hf.space`.
+
+```bash
+hf auth login                              # once, with a write token
+deploy/huggingface.sh <hf-username>/hiddenink
+```
+
+The script uploads the files git tracks, with `deploy/space-README.md` as the Space's README, and Hugging Face builds the image. To try the image locally: `docker build -t hiddenink . && docker run -p 7860:7860 hiddenink`.
+
+- In production, localhost and private-network targets are refused, including subrequests made by the page. `HIDDENINK_ALLOW_PRIVATE=1` lifts that on a private deployment.
+- Each IP gets `HIDDENINK_SCANS_PER_10MIN` scans (default 8). `HIDDENINK_MAX_PARALLEL` (default 2) and `HIDDENINK_MAX_WAITING` (default 8) bound the queue.
+- Reports live in `HIDDENINK_DATA` (`/tmp/hiddenink-reports` in the image), capped at `HIDDENINK_MAX_REPORTS` (default 2000). Free Spaces have no persistent disk, so report links stop working when the Space restarts or rebuilds.
+- Free Spaces sleep after 48 hours without visits and wake on the next one.
 
 ## Not in v1
 
