@@ -1,0 +1,44 @@
+{
+  "name": "hiddenink",
+  "version": "0.1.0",
+  "description": "See a web page the way an AI agent's fetch tool sees it. Finds hidden text and hidden instructions.",
+  "type": "module",
+  "bin": {
+    "hiddenink": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "prompt-injection",
+    "ai-agents",
+    "llm",
+    "security",
+    "hidden-text",
+    "playwright"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/headria/hiddenink.git",
+    "directory": "packages/cli"
+  },
+  "homepage": "https://github.com/headria/hiddenink",
+  "bugs": "https://github.com/headria/hiddenink/issues",
+  "scripts": {
+    "build": "tsup",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "playwright": "1.65.0",
+    "turndown": "^7.2.5"
+  },
+  "devDependencies": {
+    "tsup": "^8.5.0"
+  }
+}

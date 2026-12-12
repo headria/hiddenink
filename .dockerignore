@@ -1,0 +1,7 @@
+node_modules
+.next
+.data
+.git
+packages/cli/node_modules
+packages/cli/dist
+*.tsbuildinfo
